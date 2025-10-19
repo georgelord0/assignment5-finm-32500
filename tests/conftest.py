@@ -10,7 +10,7 @@ def prices():
 
 @pytest.fixture
 def strategy():
-    return VolatilityBreakoutStrategy()
+    return VolatilityBreakoutStrategy(vol_window=2)
 
 @pytest.fixture
 def broker():
