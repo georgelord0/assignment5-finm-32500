@@ -8,6 +8,8 @@ from backtester.engine import Engine
 @pytest.fixture
 def prices():
     # seeded random gaussian prices, same every time
+    # NOTE: I made it so there is always at least one massive 100% up day and two massive -50% down day
+    # that way the tests are not trivial
     return load_prices()
 
 @pytest.fixture

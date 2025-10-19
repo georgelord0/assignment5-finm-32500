@@ -1,7 +1,7 @@
 # backtester/engine.py
 import pandas as pd
 
-class Backtester:
+class Engine:
     def __init__(self, strategy, broker):
         self.strategy = strategy
         self.broker = broker
