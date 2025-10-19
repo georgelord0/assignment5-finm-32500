@@ -2,7 +2,7 @@
 import pytest
 from tests.conftest import broker, strategy, prices, engine
 
-def test_backtester_executes_trades(strategy, broker, prices, engine):
+def test_backtester_executes_trades(broker, strategy, prices, engine):
     backtester = engine(strategy, broker)
     results = backtester.run(prices)
 
