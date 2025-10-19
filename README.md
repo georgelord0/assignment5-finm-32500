@@ -1,3 +1,11 @@
+## Screenshot passing GitHub Actions in Time
+
+![alt text](image.png)
+
+## Screenshot of coverage report HTML (passes requirements)
+
+![alt text](image-1.png)
+
 # Assigment 5: Testing & CI in Financial Engineering
 
 - **Duration:** ~5–6 hours
