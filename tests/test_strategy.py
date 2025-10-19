@@ -2,7 +2,7 @@
 import pytest
 import pandas as pd
 import numpy as np
-from tests.conftest import strategy # import the fixture
+from tests.conftest import strategy
 
 def test_signals_length(strategy, prices):
     sig = strategy.signals(prices)
