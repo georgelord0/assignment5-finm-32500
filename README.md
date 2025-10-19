@@ -1,3 +1,5 @@
+# MY README (first section, other is default from template) -- Used AI to help w/ formatting
+
 ## Screenshot passing GitHub Actions in Time
 
 ![alt text](image.png)
@@ -5,6 +7,58 @@
 ## Screenshot of coverage report HTML (passes requirements)
 
 ![alt text](image-1.png)
+
+## Design Notes
+
+This project implements a simple backtesting framework to demonstrate various testing and CI methods.
+
+- [`backtester.broker`](backtester/broker.py): order execution, cash, and position management
+- [`backtester.engine`](backtester/engine.py): runs the backtest loop and coordinates strategy and broker
+- [`backtester.strategy`](backtester/strategy.py): trading logic
+- [`backtester.price_loader`](backtester/price_loader.py): generates fake price data for backtesting
+
+The [`backtester.broker.Broker`](backtester/broker.py) class enforces basic rules:
+- Only accepts positive quantity and price, others ignored.
+- Only "BUY" and "SELL" sides are processed, others ignores.
+- Raises errors for insufficient cash or position on validly formatted trades.
+
+## How to Run Tests
+
+Install dependencies:
+```sh
+pip install -r requirements.txt
+```
+
+Run all tests and coverage locally:
+```sh
+coverage run -m pytest -q
+coverage report -m
+coverage html
+```
+
+Open [htmlcov/index.html](htmlcov/index.html) for a detailed coverage report.
+
+## CI Status
+
+Continuous Integration is configured via GitHub Actions in [.github/workflows/](.github/workflows/).  
+Status: ![CI Status](https://github.com/georgelord0/assignment5-finm-32500/actions/workflows/ci.yml/badge.svg)
+
+## Coverage Summary
+
+| File                          | Coverage |
+|-------------------------------|----------|
+| [`backtester/broker.py`](backtester/broker.py)        | 100%     |
+| [`backtester/engine.py`](backtester/engine.py)        | 81%      |
+| [`backtester/price_loader.py`](backtester/price_loader.py) | 100%     |
+| [`backtester/strategy.py`](backtester/strategy.py)    | 100%     |
+| [`tests/conftest.py`](tests/conftest.py)              | 100%     |
+| [`tests/test_broker.py`](tests/test_broker.py)        | 100%     |
+| [`tests/test_engine.py`](tests/test_engine.py)        | 100%     |
+| [`tests/test_strategy.py`](tests/test_strategy.py)    | 100%     |
+
+**Total coverage:** 97% (152/156 statements)
+
+See [htmlcov/index.html](htmlcov/index.html) for details.
 
 # Assigment 5: Testing & CI in Financial Engineering
 
